@@ -1,0 +1,51 @@
+const express = require("express");
+const fs = require("fs");
+
+const app = express ();
+const port = 3000;
+
+app.use(express.json());
+
+
+//http://localhost:3000/saudacao?nome=bruno
+app.get("/saudacao",(req,res)=>{
+    const nome = req.query.nome;
+    
+    if(!nome){
+        return res.status(404).json(
+            {
+                erro:"nome não foi informado"
+            }
+        )
+    }
+
+res.json(
+    {
+        mensagem: `saudacões ${nome}!`
+    }
+)
+
+
+})
+app.post("/media",(req,res)=> {
+    const {nota1, nota2}= req.body;
+    if(!nota1|| !nota2) {
+        return res.status(404).json({ erro: "dados incompleto" })
+    }
+const media = (nota1 + nota2) /2;
+
+res.json({
+    nome,
+    nota1,
+    nota2,
+    mensagem: media >=7 ? "aprovado":"reprovado",
+    media: parseFloat(media)
+   // imc:imc.toFixed(2)
+})
+
+})
+
+//finalzão
+app.listen(port, () =>{
+    console.log(`servidor rodando em http://localhost:${port}`)
+})
