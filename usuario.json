@@ -1,6 +1,7 @@
 [
-
-
-
-    
+  {
+    "nome": "rafa",
+    "email": "rafa@admin.com",
+    "senha": "123456"
+  }
 ]
